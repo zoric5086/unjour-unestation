@@ -2,10 +2,9 @@ import random
 import archive
 import json
 
+jsonfile = "jarchive.json"
 
 def QCM():
-    score = 0
-    
     question = random.choice(archive.data) #prends une question au hasard
     reponse = question["reponse"] #recupere la bonne reponse de la question selectionné au dessus
     
@@ -22,13 +21,25 @@ def QCM():
     user_answer = int(input("Votre réponse (1, 2, 3 ou 4): "))
     if choices[user_answer-1] == reponse:
         print("Bien joué ! +1 point à ton score")
-        score =+ 1
-        return score
+        return True
     else:
         print(f"Perdu ! La réponse était : {reponse}") #verifie si c'etait le bon input, ajoute au score si trouvé, donne la bonne reponse si pas trouvé
+
+def update(new):
+    with open(jsonfile, "w", encoding="UTF-8") as file:
+        json.dump(new, file, ensure_ascii=False, indent=4)
+
+def loading():
+    with open(jsonfile, "r", encoding="UTF-8") as file:
+        return json.load(file)
+    
+if QCM() == True:
+    content = loading()
+    content["score"] +=1
+    update(content)
+
 
 def author_mode():
     pass
 
 
-score = QCM()
