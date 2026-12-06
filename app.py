@@ -25,21 +25,21 @@ def QCM():
     else:
         print(f"Perdu ! La réponse était : {reponse}") #verifie si c'etait le bon input, ajoute au score si trouvé, donne la bonne reponse si pas trouvé
 
-def update(new):
+def update(new): #reecrit le fichier json
     with open(jsonfile, "w", encoding="UTF-8") as file:
         json.dump(new, file, ensure_ascii=False, indent=4)
 
-def loading():
+def loading(): #recupere tout le fichier json
     with open(jsonfile, "r", encoding="UTF-8") as file:
         return json.load(file)
     
-if QCM() == True:
+if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score dans le fichier json
     content = loading()
     content["score"] +=1
     update(content)
 
 
-def author_mode():
+def author_mode(): #a faire, rajouter des questions au dict du json (pas compliqué faut faire un peu comme pour le score)
     pass
 
 
