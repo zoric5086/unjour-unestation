@@ -36,13 +36,18 @@ def QCM():
     else:
         print(f"Perdu ! La réponse était : {reponse}") #verifie si c'etait le bon input, ajoute au score si trouvé, donne la bonne reponse si pas trouvé
 
-if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score dans le fichier json
-    content = loading()
-    content["score"] +=1
-    update(content)
 
+while True:
+    if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score dans le fichier json
+        content = loading()
+        content["score"] +=1
+        update(content)
+    else: pass
+    relance = input("voulez vous rejouer ? si oui appuyez sur 'y' si non appuyez sur autre chose: ").lower()
+    print(relance)
+    if relance == 'y':
+        pass
+    else: break
 
 def author_mode(): #a faire, rajouter des questions au dict du json (pas compliqué faut faire un peu comme pour le score)
     pass
-
-# print(question)
