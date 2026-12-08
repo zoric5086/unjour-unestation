@@ -1,14 +1,25 @@
 import random
-import archive
 import json
 
 jsonfile = "jarchive.json"
 
+def update(new): #reecrit le fichier json
+    with open(jsonfile, "w", encoding="UTF-8") as file:
+        json.dump(new, file, ensure_ascii=False, indent=4)
+
+def loading(): #recupere tout le fichier json
+    with open(jsonfile, "r", encoding="UTF-8") as file:
+        return json.load(file)
+    
+
+all_question = [i for i in loading()["archive"]]
+all_station = [i["reponse"] for i in loading()["archive"]]
+
 def QCM():
-    question = random.choice(archive.data) #prends une question au hasard
+    question = random.choice(all_question) #prends une question au hasard
     reponse = question["reponse"] #recupere la bonne reponse de la question selectionné au dessus
     
-    choices = random.sample([i for i in archive.all_station if i != reponse], k=3) #recupere 3 mauvaises reponses au hasard de data
+    choices = random.sample([i for i in all_station if i != reponse], k=3) #recupere 3 mauvaises reponses au hasard de data
     
     choices.append(reponse) #rajoute la bonne reponse a la liste d'option a la fin
     random.shuffle(choices) #melange les 4 options sinon la bonne reponse est toujours en indice[3]
@@ -25,14 +36,6 @@ def QCM():
     else:
         print(f"Perdu ! La réponse était : {reponse}") #verifie si c'etait le bon input, ajoute au score si trouvé, donne la bonne reponse si pas trouvé
 
-def update(new): #reecrit le fichier json
-    with open(jsonfile, "w", encoding="UTF-8") as file:
-        json.dump(new, file, ensure_ascii=False, indent=4)
-
-def loading(): #recupere tout le fichier json
-    with open(jsonfile, "r", encoding="UTF-8") as file:
-        return json.load(file)
-    
 if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score dans le fichier json
     content = loading()
     content["score"] +=1
@@ -42,4 +45,4 @@ if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score 
 def author_mode(): #a faire, rajouter des questions au dict du json (pas compliqué faut faire un peu comme pour le score)
     pass
 
-
+# print(question)
