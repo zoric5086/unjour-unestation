@@ -1,7 +1,7 @@
 import random
 import json
 
-jsonfile = "jarchive.json"
+jsonfile = "jarchive.json" #voir pour un filepath + simple car la faut que le cd soit pile la ou est ce fichier
 
 def update(new): #reecrit le fichier json
     with open(jsonfile, "w", encoding="UTF-8") as file:
@@ -32,22 +32,39 @@ def QCM():
     user_answer = int(input("Votre réponse (1, 2, 3 ou 4): "))
     if choices[user_answer-1] == reponse:
         print("Bien joué ! +1 point à ton score")
-        return True
+        return "TB"
+    
+    elif choices[user_answer-1] != reponse:
+        print(f"Non, reesaye avec un indice: '{question["indice"]}'") #donne l'indice
+        print(question["question"]) #repose la question
+        print(f"""1: {choices[0]} 
+2: {choices[1]}
+3: {choices[2]}
+4: {choices[3]}""") #repropose les options
+        user_answer = int(input("Votre réponse (1, 2, 3 ou 4): "))#redemande une reponse
+        if choices[user_answer-1] == reponse:
+            print("Bravo, tu gagne 0.5 point")
+            return "AB"
     else:
         print(f"Perdu ! La réponse était : {reponse}") #verifie si c'etait le bon input, ajoute au score si trouvé, donne la bonne reponse si pas trouvé
 
 
 while True:
-    if QCM() == True: #lance qcm si bon ça return true donc ça rejoute 1 au score dans le fichier json
+    note = QCM() #lance qcm puis stocke "ab" ou "tb"
+    if note == "TB": #en fonction de note rajoute le bon nombre de pt
         content = loading()
         content["score"] +=1
         update(content)
-    else: pass
-    relance = input("voulez vous rejouer ? si oui appuyez sur 'y' si non appuyez sur autre chose: ").lower()
+    elif note == "AB":
+        content = loading()
+        content["score"] += 0.5
+        update(content)
+    relance = input("voulez vous rejouer ? si oui appuyez sur 'y' si non appuyez sur autre chose: ").lower() #propose de rejouer en appuyant sur y
     print(relance)
     if relance == 'y':
         pass
-    else: break
+    else: #si pas y, break la boucle
+        break
 
 def author_mode(): #a faire, rajouter des questions au dict du json (pas compliqué faut faire un peu comme pour le score)
     pass
